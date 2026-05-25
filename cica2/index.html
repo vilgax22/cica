@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐱 Cica Ajándék 🐱</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Patrick+Hand&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Baloo 2', cursive;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f3e5f5 60%, #e8eaf6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-2deg); }
+        }
+
+        @keyframes heartFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-120px) scale(1.5); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        @keyframes gunPull {
+            0% { transform: rotate(-30deg) scale(0); opacity: 0; }
+            50% { transform: rotate(10deg) scale(1.2); opacity: 1; }
+            100% { transform: rotate(0deg) scale(1); opacity: 1; }
+        }
+
+        @keyframes envelopeOpen {
+            0% { transform: rotateX(0deg); }
+            100% { transform: rotateX(180deg); }
+        }
+
+        @keyframes letterSlide {
+            0% { transform: translateY(0); opacity: 0; }
+            100% { transform: translateY(-30px); opacity: 1; }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        @keyframes catWalk {
+            0% { transform: translateX(-50px) scaleX(-1); opacity: 0; }
+            100% { transform: translateX(0) scaleX(-1); opacity: 1; }
+        }
+
+        .cat-img {
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(233, 30, 99, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .cat-img-angry {
+            width: 280px;
+            height: 280px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 5px solid #ff1744;
+            box-shadow: 0 10px 40px rgba(255, 23, 68, 0.3);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(233, 30, 99, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #78909c, #90a4ae);
+            color: white;
+            padding: 12px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #546e7a, #78909c);
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #7c4dff, #b388ff);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(124, 77, 255, 0.4);
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .btn-back:hover {
+            transform: scale(1.1);
+        }
+
+        .choose-cat {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choose-cat:hover {
+            transform: scale(1.15) rotate(3deg);
+            border-color: #e91e63;
+            box-shadow: 0 12px 35px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Envelope styles */
+        .envelope-wrapper {
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(135deg, #fff9c4, #fff176);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #fdd835;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 120px solid #fbc02d;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            z-index: 3;
+            animation: pulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        /* Hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: floatHeart linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Letter styles */
+        .letter-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.15);
+            border: 3px solid #fce4ec;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #e91e63, #f06292, #e91e63, #f06292, #e91e63);
+        }
+
+        .letter-text {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        .letter-photo {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #fce4ec;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .gun-emoji {
+            font-size: 5rem;
+            animation: gunPull 0.8s ease-out forwards;
+            display: inline-block;
+        }
+
+        .sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: sparkle 1s ease-out forwards;
+        }
+
+        .paw-prints {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            opacity: 0.3;
+            letter-spacing: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- ===== PAGE 1: Main Question ===== -->
+    <div class="page active" id="page1">
+        <div class="text-center relative z-10">
+            <!-- Sparkle decorations -->
+            <div class="text-5xl mb-2 animate-bounce">✨</div>
+            
+            <img src="cat.png"
+                 alt="Cuki cica" class="cat-img mx-auto mb-8">
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold text-pink-600 mb-3" style="text-shadow: 2px 2px 0 rgba(255,255,255,0.8);">
+                 PLS FOGADD EL AZ AJANDÉKOM
+            </h1>
+            
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="btn-yes" onclick="showPage('page3')">
+                     Igen, elfogadom!
+                </button>
+                <button class="btn-no" onclick="showPage('page2')">
+                     Nem
+                </button>
+            </div>
+            
+        
+        </div>
+    </div>
+
+    <!-- ===== PAGE 2: Angry Cat (Nem) ===== -->
+    <div class="page" id="page2">
+        <div class="text-center relative z-10">
+            <div class="relative inline-block mb-6">
+                <img src="cat3.jpg"
+                     alt="Dühös cica" class="cat-img-angry">
+                <div class="gun-emoji absolute -right-8 bottom-4">🔫</div>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold text-red-600 mb-4" style="animation: shake 0.8s ease-in-out; text-shadow: 2px 2px 0 rgba(255,255,255,0.8);">
+                HOGY MERED?!
+            </h1>
+            
+           
+   
+            
+            <button class="btn-back" onclick="showPage('page1')">
+             Visszamegyek
+            </button>
+            
+            <div class="mt-6 text-2xl">
+              
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PAGE 3: Choose a Cat ===== -->
+    <div class="page" id="page3">
+        <div class="text-center relative z-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-pink-600 mb-2" style="text-shadow: 2px 2px 0 rgba(255,255,255,0.8);">
+              HELL YEEE!
+              <br>
+              Ajándékod érkezett
+            </h1>
+            
+            
+            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center mb-8">
+                <div class="text-center group" onclick="showPage('page4'); createSparkles(event);">
+                    <img src="cat2.jpg"
+                         alt="Cica 1" class="choose-cat mb-3" style="animation: catWalk 0.8s ease-out forwards; animation-delay: 0.1s; opacity: 0;">
+           
+                </div>
+                
+                <div class="text-center group" onclick="showPage('page4'); createSparkles(event);">
+                    <img src="cat2.jpg"
+                         alt="Cica 2" class="choose-cat mb-3" style="animation: catWalk 0.8s ease-out forwards; animation-delay: 0.4s; opacity: 0;">
+                  
+                </div>
+                
+                <div class="text-center group" onclick="showPage('page4'); createSparkles(event);">
+                    <img src="cat2.jpg"
+                         alt="Cica 3" class="choose-cat mb-3" style="animation: catWalk 0.8s ease-out forwards; animation-delay: 0.7s; opacity: 0;">
+                   
+                </div>
+            </div>
+            
+            <p class="text-gray-400 text-sm animate-pulse">👆 Kattints valamelyik cicára!</p>
+        </div>
+    </div>
+
+    <!-- ===== PAGE 4: Envelope ===== -->
+    <div class="page" id="page4">
+        <div class="text-center relative z-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-pink-600 mb-2" style="text-shadow: 2px 2px 0 rgba(255,255,255,0.8);">
+                📬 Leveled érkezett! 📬
+            </h1>
+            <p class="text-lg text-pink-400 mb-10 font-semibold animate-pulse">
+                Kattints a borítékra a megnyitáshoz! 💌
+            </p>
+            
+            <div class="envelope-wrapper mx-auto" onclick="openEnvelope()">
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body"></div>
+                    <div class="heart-seal" id="heartSeal">💕</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== PAGE 5: Love Letter ===== -->
+    <div class="page" id="page5">
+        <div class="text-center relative z-10">
+     
+            
+            <div class="letter-container mx-auto" style="animation: letterSlide 1s ease-out forwards;">
+                
+                
+                <h2 class="text-2xl font-extrabold text-pink-600 mb-4">
+                    Drága Szerelmem! 💗
+                </h2>
+                
+                <div class="letter-text text-left mb-6">
+                    <p class="mb-3">
+                        Tudod, mióta melletted vagyok, az életem,
+                        <strong>tökéletes.</strong> Minden egyes perc veled öröm.
+                    </p>
+                    <p class="mb-3">
+                        
+                    </p>
+                    <p class="mb-3">
+                        Megígérem, hogy mindig melletted leszek.
+
+                        
+                    </p>
+                    <p class="mb-4">
+                        <strong>Nagyon szeretlek kiscicám,</strong>
+                        <br> és köszönöm hogy itt vagy nekem! 💕
+                    </p>
+                </div>
+                
+                <!-- Közös kép -->
+                <div class="mb-4">
+                    <p class="text-sm text-pink-400 mb-2 font-semibold">📸 Mi ketten📸</p>
+                    <img src="kep10.jpg"
+                         alt="Mi ketten" class="letter-photo mx-auto">
+                    <p class="text-xs text-gray-400 mt-1 italic">A tökéletes páros</p>
+                </div>
+                
+                <div class="text-right letter-text mt-4">
+                    <p class="text-pink-500 font-bold">
+                        Szeretettel,<br>
+                        💕Danieltől💕
+                    </p>
+                </div>
+                
+              
+            </div>
+            
+            <button class="btn-back mt-8" onclick="showPage('page1'); resetEnvelope();">
+                🔙 Kezdjük elölről!
+            </button>
+        </div>
+    </div>
+
+    <!-- Sparkle container -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <!-- Paw prints decoration -->
+    <div class="paw-prints">🐾 🐾 🐾 🐾 🐾</div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💕', '💖', '💗', '💝', '🩷', '❤️', '🐱', '🐾', '✨'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+                heart.style.animationDelay = Math.random() * 10 + 's';
+                heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                container.appendChild(heart);
+            }
+        }
+
+        // Show page
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const target = document.getElementById(pageId);
+            target.classList.add('active');
+            
+            // Re-trigger animation
+            target.style.animation = 'none';
+            target.offsetHeight; // trigger reflow
+            target.style.animation = 'fadeIn 0.6s ease-out';
+
+            // If showing the letter page, trigger confetti
+            if (pageId === 'page5') {
+                setTimeout(() => createConfetti(), 300);
+            }
+        }
+
+        // Envelope
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const heartSeal = document.getElementById('heartSeal');
+            
+            envelope.classList.add('open');
+            heartSeal.style.animation = 'heartFloat 0.8s ease-out forwards';
+            
+            // Sparkles
+            createSparklesAt(window.innerWidth / 2, window.innerHeight / 2);
+            
+            // Navigate to letter after animation
+            setTimeout(() => {
+                showPage('page5');
+            }, 1200);
+        }
+
+        function resetEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const heartSeal = document.getElementById('heartSeal');
+            envelope.classList.remove('open');
+            heartSeal.style.animation = 'pulse 1.5s ease-in-out infinite';
+        }
+
+        // Sparkle effects
+        function createSparkles(event) {
+            createSparklesAt(event.clientX, event.clientY);
+        }
+
+        function createSparklesAt(x, y) {
+            const container = document.getElementById('sparkleContainer');
+            const emojis = ['✨', '💖', '⭐', '🌟', '💕', '🐾'];
+            
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                sparkle.style.left = (x + (Math.random() - 0.5) * 200) + 'px';
+                sparkle.style.top = (y + (Math.random() - 0.5) * 200) + 'px';
+                sparkle.style.animationDelay = (Math.random() * 0.5) + 's';
+                container.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1500);
+            }
+        }
+
+        // Confetti for letter page
+        function createConfetti() {
+            const container = document.getElementById('sparkleContainer');
+            const emojis = ['💖', '💕', '🐱', '🐾', '✨', '⭐', '🌟', '💗', '🩷', '🎀', '🦋'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '100';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                const duration = 2 + Math.random() * 3;
+                confetti.style.animation = `confettiFall ${duration}s ease-out forwards`;
+                confetti.style.animationDelay = (Math.random() * 2) + 's';
+                
+                container.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), (duration + 2) * 1000);
+            }
+        }
+
+        // Add confetti animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Init
+        createFloatingHearts();
+    </script>
+</body>
+</html>
